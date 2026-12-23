@@ -1,0 +1,315 @@
+/* Portfolio Markus Faschang
+   Kalkweiß und Tannengrün tragen die Seite.
+   Signalorange ist nur Wegmarkierung: Links, Stationen, Orte auf der Karte. */
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("../fonts/barlow-semi-condensed-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("../fonts/barlow-semi-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --kalk: #f2f5f0;
+  --blatt: #fbfcfa;
+  --tanne: #17402f;
+  --tanne-tief: #0e2a1f;
+  --text: #1d2a24;
+  --moos: #4d6357;
+  --linie: #c6d2c6;
+  --signal: #dd4b12;
+  --schild: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --lesen: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+  --rand: clamp(1.25rem, 5vw, 4rem);
+  --breite: 70rem;
+  --seite: max(var(--rand), calc((100vw - var(--breite)) / 2));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--kalk);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--lesen);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--schild);
+  font-weight: 600;
+  color: var(--tanne);
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -.01em; }
+h3 { font-size: 1.5rem; line-height: 1.15; }
+
+a {
+  color: var(--tanne);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+.sprung {
+  position: absolute;
+  left: var(--rand);
+  top: -4rem;
+  z-index: 10;
+  padding: .6rem 1rem;
+  background: var(--tanne);
+  color: #fff;
+}
+.sprung:focus { top: .75rem; }
+
+.innen { padding-inline: var(--seite); }
+
+/* Kopfzeile */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 2rem;
+  padding: 1rem var(--seite);
+  border-bottom: 1px solid var(--linie);
+  background: var(--blatt);
+  font-family: var(--schild);
+  font-weight: 500;
+}
+.kopf a { text-decoration-color: transparent; }
+.kopf a:hover, .kopf a[aria-current] { text-decoration-color: var(--signal); }
+.kopf .name { margin-right: auto; font-size: 1.25rem; font-weight: 600; }
+.kopf ul { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+
+/* Start */
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: min(44rem, calc(100svh - 4rem));
+  background: var(--blatt);
+  border-bottom: 1px solid var(--linie);
+}
+.start-text {
+  align-self: center;
+  padding: 3rem var(--rand) 3rem var(--seite);
+}
+h1 { font-size: clamp(3rem, 6.2vw, 5.25rem); line-height: .95; letter-spacing: -.02em; }
+.start-text > * { max-width: 32rem; }
+.leitsatz {
+  margin-top: 1.5rem;
+  font: 500 clamp(1.35rem, 2.1vw, 1.7rem)/1.3 var(--schild);
+  color: var(--tanne);
+  text-wrap: balance;
+}
+.start-text p + p { margin-top: 1rem; }
+.frei { display: flex; align-items: baseline; gap: .6rem; font-weight: 600; color: var(--tanne); }
+.frei::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.knopf {
+  padding: .7rem 1.2rem;
+  border: 2px solid var(--tanne);
+  font: 600 1.1rem/1.2 var(--schild);
+  text-decoration: none;
+}
+.knopf:hover { background: var(--tanne); color: #fff; }
+.knopf.voll { background: var(--tanne); color: #fff; }
+.knopf.voll:hover { background: var(--tanne-tief); }
+
+.karte { position: relative; min-height: 26rem; border-left: 1px solid var(--linie); background: var(--kalk); overflow: hidden; }
+.karte > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.karte text { font-family: var(--schild); fill: var(--tanne); paint-order: stroke; stroke: var(--kalk); stroke-width: 9px; stroke-linejoin: round; }
+.karte .ort { font-size: 40px; font-weight: 600; }
+.karte .notiz { font-size: 25px; font-weight: 500; }
+.karte .gipfel { font-size: 24px; font-weight: 500; fill: var(--moos); }
+.karte .dreieck { fill: var(--moos); }
+.karte circle { fill: var(--signal); stroke: var(--kalk); stroke-width: 5; }
+.karte a { text-decoration: none; }
+.karte a:hover .ort, .karte a:focus-visible .ort { text-decoration: underline; text-decoration-color: var(--signal); }
+.portraet {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  width: min(33%, 16.5rem);
+  padding: .4rem;
+  background: var(--blatt);
+  border: 1px solid var(--tanne);
+}
+.portraet img { width: 100%; height: auto; }
+
+/* Abschnitte */
+.abschnitt { padding-block: clamp(4rem, 9vw, 7rem); }
+.abschnitt.hell { background: var(--blatt); border-block: 1px solid var(--linie); }
+.einleitung { max-width: 38rem; margin-top: 1rem; }
+
+/* Projekte */
+.projekt { border-top: 2px solid var(--tanne); padding-block: 2rem 3rem; scroll-margin-top: 1rem; }
+.projekt .rahmen { font: 500 1.05rem/1.4 var(--schild); color: var(--moos); margin-top: .5rem; }
+.schritte { display: grid; gap: 1.25rem; }
+.schritte dt { font: 600 1.05rem/1.3 var(--schild); color: var(--tanne); }
+.schritte dd { margin-top: .2rem; }
+
+.projekt.gross {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2rem 4rem;
+  margin-top: 3rem;
+}
+.projekt.gross h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; }
+.projekt.gross .schritte { margin-top: 1.75rem; }
+.schema { align-self: start; border: 1px solid var(--linie); background: var(--blatt); }
+.schema text { font: 500 17px var(--schild); fill: var(--tanne); }
+.schema figcaption { padding: .8rem 1rem; border-top: 1px solid var(--linie); font-size: .95rem; color: var(--moos); }
+
+.projekt.zeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem 3rem; }
+.projekt.zeile .schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+
+/* Werdegang: zwei Wege, eine Zeitachse. --a und --b sind Monate seit Juli 2020. */
+.wege { position: relative; margin-top: 3rem; padding-top: 2.2rem; }
+.jahre { position: absolute; inset: 0; font: 500 1rem/1 var(--schild); color: var(--moos); }
+.jahre li { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 85 * 100%); padding-left: .4rem; border-left: 1px solid var(--linie); }
+.zugleich {
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: calc(14 / 85 * 100%);
+  width: calc(43 / 85 * 100%);
+  background: #dfe9dd;
+}
+.spur { position: relative; height: 9.5rem; }
+.spur > p { position: absolute; z-index: 1; left: 0; top: .2rem; font: 600 1.15rem/1.2 var(--schild); color: var(--tanne); }
+.weg {
+  position: absolute;
+  top: calc(3.4rem + var(--tiefer, 0) * 3.1rem);
+  left: calc(var(--a) / 85 * 100%);
+  width: calc((var(--b) - var(--a)) / 85 * 100%);
+  padding: .75rem .5rem 0 0;
+  border-top: 4px solid var(--tanne);
+  font: 500 1rem/1.2 var(--schild);
+  color: var(--tanne);
+}
+.weg::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--blatt);
+  background: var(--signal);
+}
+.spur.studium .weg { border-top-style: dashed; }
+.wege-notiz { margin-top: 1rem; color: var(--moos); font-size: 1rem; }
+
+.stationen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; margin-top: 4rem; }
+.stationen > div > h3 { padding-bottom: .75rem; border-bottom: 2px solid var(--tanne); }
+.stationen > div:last-child > h3 { border-bottom-style: dashed; }
+.stationen li { padding-block: 1.1rem; border-bottom: 1px solid var(--linie); }
+.stationen li:last-child { border-bottom: 0; }
+.stationen .zeit { font: 500 1rem/1.3 var(--schild); color: var(--moos); font-variant-numeric: tabular-nums; }
+.stationen h4 { margin: .15rem 0 0; font: 600 1.2rem/1.25 var(--schild); color: var(--tanne); }
+.stationen .wo { color: var(--moos); }
+.stationen .was { margin-top: .4rem; }
+
+/* Kompetenzen */
+.koennen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 3rem; }
+.koennen h3 { padding-bottom: .75rem; border-bottom: 2px solid var(--tanne); }
+.koennen li { padding-block: .7rem; border-bottom: 1px solid var(--linie); }
+.koennen li span { display: block; font-size: .95rem; color: var(--moos); }
+
+/* Über mich */
+.ueber { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem 4rem; }
+.ueber .fliess { max-width: 40rem; }
+.ueber .fliess p + p { margin-top: 1.1rem; }
+.fakten { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--linie); }
+.fakten dt { font: 600 1.05rem/1.5 var(--schild); color: var(--tanne); }
+
+/* Kontakt und Fuß */
+.kontakt { background: var(--tanne); color: #e4ede5; padding-block: clamp(4rem, 9vw, 6.5rem); }
+.kontakt h2, .kontakt a, .fuss a { color: #fff; text-decoration-color: #ff8a52; }
+.kontakt .adresse { margin-top: 1.5rem; font: 600 clamp(1.4rem, 4.4vw, 2.8rem)/1.15 var(--schild); overflow-wrap: anywhere; }
+.kontakt ul { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 2rem; font: 500 1.2rem/1.3 var(--schild); }
+.fuss { background: var(--tanne-tief); color: #c4d3c8; font-size: .95rem; }
+.fuss .innen { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1.25rem; }
+.fuss p { margin-right: auto; }
+.kontakt :focus-visible, .fuss :focus-visible { outline-color: #fff; }
+
+/* Textseiten: Impressum, 404 */
+.textseite { max-width: 44rem; padding: clamp(3rem, 8vw, 5rem) var(--rand); margin-inline: auto; }
+.textseite h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); hyphens: auto; }
+.textseite h2 { margin-top: 2.75rem; font-size: 1.6rem; }
+.textseite p, .textseite ul { margin-top: .9rem; }
+.textseite li + li { margin-top: .6rem; }
+
+@media (max-width: 60rem) {
+  .start { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .start-text { padding-block: 2.5rem 2rem; }
+  .karte { min-height: 0; aspect-ratio: 1310 / 1060; max-height: 40rem; border-left: 0; border-top: 1px solid var(--linie); }
+  .projekt.gross, .projekt.zeile, .ueber { grid-template-columns: minmax(0, 1fr); }
+  .koennen { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+}
+
+@media (max-width: 48rem) {
+  .kopf { padding-block: .8rem; }
+  .kopf nav { width: 100%; order: 3; }
+  .kopf ul { gap: .25rem 1rem; }
+  .knopf { padding-inline: 1rem; }
+  .karte .ort { font-size: 54px; }
+  .karte .notiz { font-size: 42px; }
+  .karte .gipfel { display: none; }
+  .karte .dreieck { display: none; }
+  .karte circle { r: 20px; }
+  .projekt.zeile .schritte, .stationen { grid-template-columns: minmax(0, 1fr); }
+  .stationen { margin-top: 2.5rem; }
+  /* Auf dem Handy zeigt die Grafik nur den Überblick, Details stehen in der Liste */
+  .spur { height: 6.6rem; }
+  .spur > p { padding-right: .4rem; background: var(--blatt); }
+  .weg { top: calc(2.9rem + var(--tiefer, 0) * 1.7rem); padding: 0; }
+  .weg span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .jahre { font-size: .85rem; }
+  .jahre li { padding-left: .2rem; }
+}
+
+@media print {
+  .kopf, .karte, .knoepfe { display: none; }
+  .start { display: block; min-height: 0; }
+  body, .start, .abschnitt.hell { background: #fff; }
+}

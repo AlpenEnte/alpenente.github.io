@@ -1,0 +1,16 @@
+# Lokale Einstellungen
+.claude/
+__pycache__/
+
+# Originale und private Unterlagen gehören nicht auf GitHub
+*.docx
+*.heic
+*.HEIC
+*.tif
+*.tiff
+/fotos-eingang/
+
+# Systemdateien
+desktop.ini
+Thumbs.db
+.DS_Store
