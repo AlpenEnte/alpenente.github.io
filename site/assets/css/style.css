@@ -237,7 +237,6 @@ h1 { font-size: clamp(3rem, 6.2vw, 5.25rem); line-height: .95; letter-spacing: -
   background: var(--signal);
 }
 .spur.studium .weg { border-top-style: dashed; }
-.wege-notiz { margin-top: 1rem; color: var(--moos); font-size: 1rem; }
 
 .stationen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; margin-top: 4rem; }
 .stationen > div > h3 { padding-bottom: .75rem; border-bottom: 2px solid var(--tanne); }
@@ -285,6 +284,48 @@ h1 { font-size: clamp(3rem, 6.2vw, 5.25rem); line-height: .95; letter-spacing: -
   .karte { min-height: 0; aspect-ratio: 1310 / 1060; max-height: 40rem; border-left: 0; border-top: 1px solid var(--linie); }
   .projekt.gross, .projekt.zeile, .ueber { grid-template-columns: minmax(0, 1fr); }
   .koennen { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+
+  /* Schmale Bildschirme: Zeitachse senkrecht, Beruf und Studium nebeneinander.
+     --monat ist die Höhe eines Monats, --oben der Platz für die Spaltentitel. */
+  .wege {
+    --monat: .45rem;
+    --oben: 2.6rem;
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: .6rem;
+    margin-top: 2rem;
+    padding-top: 0;
+  }
+  .jahre li {
+    top: calc(var(--oben) + var(--a) * var(--monat));
+    bottom: auto;
+    left: 0;
+    width: 2.6rem;
+    padding: .35rem 0 0 .2rem;
+    border-left: 0;
+    border-top: 1px solid var(--moos);
+  }
+  .zugleich {
+    top: calc(var(--oben) + 14 * var(--monat));
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: calc(43 * var(--monat));
+  }
+  .spur { grid-column: 2; height: calc(var(--oben) + 85 * var(--monat)); }
+  .spur.studium { grid-column: 3; }
+  .spur > p { top: 0; }
+  .weg {
+    top: calc(var(--oben) + var(--a) * var(--monat));
+    left: calc(var(--tiefer, 0) * 1.1rem);
+    width: calc(100% - var(--tiefer, 0) * 1.1rem);
+    height: calc((var(--b) - var(--a)) * var(--monat));
+    padding: 0 0 0 .7rem;
+    border-top: 0;
+    border-left: 4px solid var(--tanne);
+  }
+  .weg::before { left: -10px; top: -2px; }
+  .spur.studium .weg { border-left-style: dashed; }
 }
 
 @media (max-width: 48rem) {
@@ -299,13 +340,13 @@ h1 { font-size: clamp(3rem, 6.2vw, 5.25rem); line-height: .95; letter-spacing: -
   .karte circle { r: 20px; }
   .projekt.zeile .schritte, .stationen { grid-template-columns: minmax(0, 1fr); }
   .stationen { margin-top: 2.5rem; }
-  /* Auf dem Handy zeigt die Grafik nur den Überblick, Details stehen in der Liste */
-  .spur { height: 6.6rem; }
-  .spur > p { padding-right: .4rem; background: var(--blatt); }
-  .weg { top: calc(2.9rem + var(--tiefer, 0) * 1.7rem); padding: 0; }
-  .weg span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .jahre { font-size: .85rem; }
-  .jahre li { padding-left: .2rem; }
+}
+
+/* Sehr kleine Handys: Zeitstrahl etwas enger setzen */
+@media (max-width: 22rem) {
+  .wege { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr); column-gap: .35rem; }
+  .jahre li { width: 2.3rem; }
+  .weg { padding-left: .55rem; font-size: .9rem; }
 }
 
 @media print {
